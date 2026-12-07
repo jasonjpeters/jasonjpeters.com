@@ -968,7 +968,7 @@ function renderPost(post, posts) {
       post.image
         ? `<figure class="mt-8"><img src="${escapeHtml(post.image)}" alt="${escapeHtml(
             post.imageAlt || post.title,
-          )}" class="terminal-image w-full border border-border object-cover" decoding="async" /></figure>`
+          )}" class="h-auto w-full border border-border" decoding="async" /></figure>`
         : ''
     }
     ${renderToc(post)}

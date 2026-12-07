@@ -48,7 +48,7 @@
       <img
         :src="post.image"
         :alt="post.imageAlt || post.title"
-        class="terminal-image w-full border border-border object-cover"
+        class="h-auto w-full border border-border"
         decoding="async"
       />
     </figure>
