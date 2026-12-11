@@ -1,6 +1,6 @@
 ---
 title: Another Instance
-description: Listen to Midade's Another Instance mix on Mixcloud.
+description: A mix for pre-night listening. See Mixcloud for genre notes.
 date: '2026-10-29T14:47:00-07:00'
 type: audio-mix
 externalUrl: https://www.mixcloud.com/midade/another-instance/

@@ -1,6 +1,6 @@
 ---
 title: And I
-description: An audio mix by Midade, hosted on Mixcloud.
+description: A follow-up to Another Instance for the ride to the venue and the moments after you arrive, featuring house, Brazilian funk, psydub, dubstep, and drum and bass.
 date: 2026-12-11
 type: audio-mix
 externalUrl: https://www.mixcloud.com/midade/and-i/
