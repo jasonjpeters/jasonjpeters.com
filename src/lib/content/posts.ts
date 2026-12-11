@@ -9,13 +9,14 @@ export type PostFrontmatter = {
   excerpt?: string
   date: string
   updated?: string
-  type?: 'post' | 'graphic-art'
+  type?: 'post' | 'graphic-art' | 'audio-mix'
   tags?: string[]
   image?: string
   imageAlt?: string
   featuredImage?: string
   canonical?: string
   externalUrl?: string
+  embedUrl?: string
   schemaType?: string
   draft?: boolean
 }
@@ -93,7 +94,7 @@ export const posts = Object.entries(files)
   .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
 
 export function getPost(slug: string) {
-  return posts.find((post) => post.slug === slug)
+  return posts.find((post) => post.slug === slug && post.type !== 'audio-mix')
 }
 
 export function getPostTags(sourcePosts: Post[] = posts) {

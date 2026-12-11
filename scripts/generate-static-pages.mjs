@@ -274,17 +274,19 @@ function sitemapDate(value) {
 }
 
 function formatHumanDate(value) {
+  const hasTime = typeof value === 'string' && value.includes('T')
   return new Intl.DateTimeFormat('en', {
     month: 'long',
     day: 'numeric',
     year: 'numeric',
-    timeZone: 'UTC',
-  }).format(new Date(`${sitemapDate(value)}T00:00:00Z`))
+    timeZone: hasTime ? 'America/Vancouver' : 'UTC',
+    ...(hasTime ? { hour: 'numeric', minute: '2-digit' } : {}),
+  }).format(new Date(hasTime ? value : `${sitemapDate(value)}T00:00:00Z`))
 }
 
 function formatRssDate(value) {
   const date = sitemapDate(value)
-  return date ? new Date(`${date}T00:00:00Z`).toUTCString() : undefined
+  return date ? new Date(value).toUTCString() : undefined
 }
 
 function formatTitle(route) {
@@ -531,7 +533,7 @@ function buildSchema(route) {
       hasPart: route.posts.map((post) => ({
         '@type': 'BlogPosting',
         headline: post.title,
-        url: routeUrl(post),
+        url: post.contentType === 'audio-mix' ? post.externalUrl : routeUrl(post),
       })),
     })
     return { '@context': 'https://schema.org', '@graph': schemas }
@@ -799,12 +801,17 @@ function renderPostList(posts) {
   return `<div class="terminal-panel divide-y divide-border">
     ${posts
       .map(
-        (post) => `<article class="group px-4 py-5">
-        <div class="${post.image ? 'grid gap-4 md:grid-cols-[10rem_1fr]' : ''}">
+        (post) => {
+          const isAudioMix = post.contentType === 'audio-mix'
+          const image = isAudioMix ? undefined : post.image
+          const title = escapeHtml(post.title)
+
+          return `<article class="group px-4 py-5">
+        <div class="${image ? 'grid gap-4 md:grid-cols-[10rem_1fr]' : ''}">
             ${
-              post.image
+              image
                 ? `<a href="${escapeHtml(post.path)}" class="block"><img src="${escapeHtml(
-                    post.image,
+                    image,
                   )}" alt="${escapeHtml(
                     post.imageAlt || post.title,
                   )}" class="terminal-image aspect-[4/3] w-full border border-border object-cover md:w-40" loading="lazy" decoding="async" /></a>`
@@ -812,24 +819,31 @@ function renderPostList(posts) {
             }
             <div>
               <p class="terminal-title text-xs uppercase text-muted-foreground">&gt; <time datetime="${escapeHtml(
-                sitemapDate(post.date) || '',
+                post.date instanceof Date ? sitemapDate(post.date) : post.date || '',
               )}">${escapeHtml(formatHumanDate(post.date))}</time> | ${escapeHtml(postTypeLabel(post))}</p>
-              <h2 class="terminal-title text-lg font-semibold uppercase tracking-normal"><a href="${escapeHtml(
-                post.path,
-              )}" class="hover:underline">${escapeHtml(post.title)}</a></h2>
+              <h2 class="terminal-title text-lg font-semibold uppercase tracking-normal">${isAudioMix
+                ? title
+                : `<a href="${escapeHtml(post.path)}" class="hover:underline">${title}</a>`
+              }</h2>
               <p class="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">${escapeHtml(
                 post.description,
               )}</p>
+              ${isAudioMix ? `<div class="mt-3">
+                <iframe src="${escapeHtml(post.embedUrl)}" title="Mixcloud player for ${title}" class="block w-full border-0" height="130" loading="lazy" allow="encrypted-media; fullscreen; autoplay; idle-detection; speaker-selection; web-share"></iframe>
+                <a href="${escapeHtml(post.externalUrl)}" class="mt-2 inline-block text-sm underline">View on Mixcloud</a>
+              </div>` : ''}
               ${renderTagList(post.tags)}
             </div>
           </div>
-      </article>`,
+      </article>`
+        },
       )
       .join('')}
   </div>`
 }
 
 function postTypeLabel(post) {
+  if (post.contentType === 'audio-mix') return 'Audio Mix'
   return post.contentType === 'graphic-art' ? 'Graphic Art' : 'Development'
 }
 
@@ -1052,6 +1066,7 @@ async function writeFeed(posts) {
   const items = posts
     .filter((post) => post.type === 'article')
     .map((post) => {
+      const url = post.contentType === 'audio-mix' ? post.externalUrl : routeUrl(post)
       const pubDate = formatRssDate(post.date)
       const categories = (post.tags || [])
         .map((tag) => `
@@ -1059,8 +1074,8 @@ async function writeFeed(posts) {
         .join('')
       return `    <item>
       <title>${escapeXml(post.title)}</title>
-      <link>${escapeXml(routeUrl(post))}</link>
-      <guid isPermaLink="true">${escapeXml(routeUrl(post))}</guid>
+      <link>${escapeXml(url)}</link>
+      <guid isPermaLink="true">${escapeXml(url)}</guid>
       ${pubDate ? `<pubDate>${escapeXml(pubDate)}</pubDate>` : ''}
       <description>${escapeXml(post.description || '')}</description>${categories}
     </item>`
@@ -1358,7 +1373,7 @@ const routes = [
   },
   ...eligibleTopics,
   ...pages.filter((page) => page.slug !== 'home'),
-  ...posts,
+  ...posts.filter((post) => post.contentType !== 'audio-mix'),
   {
     path: '/404.html',
     title: 'Page Not Found',
