@@ -710,7 +710,10 @@ function renderHome(route, posts) {
       <h2 class="terminal-title text-xl font-semibold uppercase tracking-normal">Latest Posts</h2>
       <a class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-8 px-3" href="/posts/">View all</a>
     </div>
-    ${renderPostList(posts.slice(0, 4))}
+    ${renderPostList(posts.slice(0, 8))}
+    <div class="mt-6 flex justify-end">
+      <a class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-8 px-3" href="/posts/">View more</a>
+    </div>
   </section>`
 }
 

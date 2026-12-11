@@ -29,7 +29,12 @@
         <RouterLink to="/posts/">View all</RouterLink>
       </Button>
     </div>
-    <PostList :posts="posts.slice(0, 4)" />
+    <PostList :posts="posts.slice(0, 8)" />
+    <div class="mt-6 flex justify-end">
+      <Button as-child variant="outline" size="sm">
+        <RouterLink to="/posts/">View more</RouterLink>
+      </Button>
+    </div>
   </section>
 </template>
 

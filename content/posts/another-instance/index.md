@@ -1,6 +1,6 @@
 ---
 title: Another Instance
-description: A mix for pre-night listening. See Mixcloud for genre notes.
+description: The night starts here. Brazilian funk and house get you moving, then breaks, dubstep, and drum and bass turn the heat up.
 date: '2026-10-29T14:47:00-07:00'
 type: audio-mix
 externalUrl: https://www.mixcloud.com/midade/another-instance/

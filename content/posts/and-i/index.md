@@ -1,6 +1,6 @@
 ---
 title: And I
-description: A follow-up to Another Instance for the ride to the venue and the moments after you arrive, featuring house, Brazilian funk, psydub, dubstep, and drum and bass.
+description: Out the door and straight into the night. And I picks up where Another Instance left off, riding house and Brazilian funk into psydub, dubstep, and drum and bass.
 date: 2026-12-11
 type: audio-mix
 externalUrl: https://www.mixcloud.com/midade/and-i/
