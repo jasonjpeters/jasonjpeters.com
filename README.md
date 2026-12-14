@@ -144,3 +144,5 @@ schemaType: AboutPage
 `npm run build` runs Vite and then `scripts/generate-static-pages.mjs`. That script creates static `index.html` files for `/`, `/about/`, `/posts/`, and every markdown post, plus `dist/404.html` as a fallback for unknown client-side routes.
 
 The included workflow deploys `dist` to GitHub Pages on pushes to `main`.
+
+To refresh the About page heatmap from the public GitHub contribution calendar, run `node scripts/github-activity.mjs` and commit the updated `public/images/github-activity.svg`. Builds use the checked-in SVG.

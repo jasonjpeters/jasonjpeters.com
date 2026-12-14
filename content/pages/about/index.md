@@ -22,3 +22,13 @@ The common thread is practical making. I like clear interfaces, reliable systems
   </a>
   <a href="https://dev-null.sh/@jasonjpeters">// /dev/null@jasonjpeters</a>
 </div>
+
+<div class="mt-10 flex flex-col items-start gap-4">
+  <a href="https://github.com/jasonjpeters">
+    <img src="/images/github-logo-white.svg" width="118" height="27" alt="GitHub">
+  </a>
+  <a href="https://github.com/jasonjpeters">
+    <img src="/images/github-activity.svg" width="754" height="196" alt="GitHub contributions over the last year" loading="lazy">
+  </a>
+  <a href="https://github.com/jasonjpeters">// github@jasonjpeters</a>
+</div>
