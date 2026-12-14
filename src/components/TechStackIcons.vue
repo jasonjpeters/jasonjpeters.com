@@ -23,9 +23,8 @@
         aria-label="@jasonjpeters on /dev/null"
         title="@jasonjpeters on /dev/null"
       >
-        <svg class="size-4" viewBox="1.6 1.5 45 45" fill="currentColor" aria-hidden="true">
-          <path d="M2 42h10L26 6H16Z" />
-          <path fill-rule="evenodd" d="M17.81 43.5h13.22L46.19 4.5H32.97ZM22.19 40.5l12.84-33h6.78l-12.84 33Z" />
+        <svg class="size-4" aria-hidden="true">
+          <use href="/icons.svg#dev-null-icon" />
         </svg>
       </a>
     </li>
