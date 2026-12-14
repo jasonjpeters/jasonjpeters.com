@@ -1,6 +1,6 @@
 <template>
-  <ul class="tech-stack" aria-label="Technology used to build this site">
-    <li class="tech-stack__repo">
+  <ul class="tech-stack" aria-label="Repository, profile, and site technologies">
+    <li>
       <a
         class="tech-stack__link"
         href="https://github.com/jasonjpeters/jasonjpeters.com"
@@ -11,6 +11,21 @@
       >
         <svg class="size-4" viewBox="0 0 24 24" aria-hidden="true">
           <path :d="siGithub.path" fill="currentColor" />
+        </svg>
+      </a>
+    </li>
+    <li class="mr-2">
+      <a
+        class="tech-stack__link"
+        href="https://dev-null.sh/@jasonjpeters"
+        target="_blank"
+        rel="me noreferrer"
+        aria-label="@jasonjpeters on /dev/null"
+        title="@jasonjpeters on /dev/null"
+      >
+        <svg class="size-4" viewBox="1.6 1.5 45 45" fill="currentColor" aria-hidden="true">
+          <path d="M2 42h10L26 6H16Z" />
+          <path fill-rule="evenodd" d="M17.81 43.5h13.22L46.19 4.5H32.97ZM22.19 40.5l12.84-33h6.78l-12.84 33Z" />
         </svg>
       </a>
     </li>
