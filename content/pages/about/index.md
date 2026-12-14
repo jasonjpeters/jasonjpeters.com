@@ -13,9 +13,13 @@ This site is a place to collect work that has often lived in too many separate p
 
 The common thread is practical making. I like clear interfaces, reliable systems, useful documentation, and work that can survive contact with real use.
 
-<a href="https://dev-null.sh/@jasonjpeters" class="mt-5 inline-flex flex-col items-start gap-2">
-  <svg width="40" height="40" aria-hidden="true"><use href="/icons.svg#dev-null-icon"></use></svg>
-  // /dev/null@jasonjpeters
-</a>
-
-[![/dev/null activity](https://dev-null.sh/@jasonjpeters/graph.svg?theme=dark)](https://dev-null.sh/@jasonjpeters)
+<div class="mt-10 flex flex-col items-start gap-4">
+  <a href="https://dev-null.sh/@jasonjpeters">
+    <img class="dark:hidden" src="/images/dev-null-logo-light.svg" width="160" height="27" alt="/dev/null">
+    <img class="hidden dark:block" src="/images/dev-null-logo-dark.svg" width="160" height="27" alt="/dev/null">
+  </a>
+  <a href="https://dev-null.sh/@jasonjpeters">
+    <img src="https://dev-null.sh/@jasonjpeters/graph.svg?theme=dark" width="754" height="196" alt="/dev/null activity" loading="lazy">
+  </a>
+  <a href="https://dev-null.sh/@jasonjpeters">// /dev/null@jasonjpeters</a>
+</div>
