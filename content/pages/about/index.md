@@ -15,8 +15,7 @@ The common thread is practical making. I like clear interfaces, reliable systems
 
 <div class="mt-10 flex flex-col items-start gap-4">
   <a href="https://dev-null.sh/@jasonjpeters">
-    <img class="dark:hidden" src="/images/dev-null-logo-light.svg" width="160" height="27" alt="/dev/null">
-    <img class="hidden dark:block" src="/images/dev-null-logo-dark.svg" width="160" height="27" alt="/dev/null">
+    <img src="/images/dev-null-logo-dark.svg" width="160" height="27" alt="/dev/null">
   </a>
   <a href="https://dev-null.sh/@jasonjpeters">
     <img src="https://dev-null.sh/@jasonjpeters/graph.svg?theme=dark" width="754" height="196" alt="/dev/null activity" loading="lazy">
