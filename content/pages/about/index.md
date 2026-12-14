@@ -13,7 +13,7 @@ This site is a place to collect work that has often lived in too many separate p
 
 The common thread is practical making. I like clear interfaces, reliable systems, useful documentation, and work that can survive contact with real use.
 
-<div class="mt-10 flex flex-col items-start gap-4">
+<div class="mt-6 flex max-w-[754px] flex-col items-start gap-4 border-t border-border/50 pt-6">
   <a href="https://dev-null.sh/@jasonjpeters">
     <img src="/images/dev-null-logo-dark.svg" width="160" height="27" alt="/dev/null">
   </a>
@@ -23,7 +23,7 @@ The common thread is practical making. I like clear interfaces, reliable systems
   <a href="https://dev-null.sh/@jasonjpeters">// /dev/null@jasonjpeters</a>
 </div>
 
-<div class="mt-10 flex flex-col items-start gap-4">
+<div class="mt-6 flex max-w-[754px] flex-col items-start gap-4 border-t border-border/50 pt-6">
   <a href="https://github.com/jasonjpeters">
     <img src="/images/github-logo-white.svg" width="118" height="27" alt="GitHub">
   </a>
